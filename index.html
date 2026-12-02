@@ -3,179 +3,396 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Megha Sharma | Business Analytics Portfolio</title>
+<title>Megha Sharma | Business Analytics Research Portfolio</title>
+<meta name="description" content="Megha Sharma: business analyst with an MSc Management (Business Analytics), Distinction, from Swansea University. Research interest: how managers act on predictive analytics and AI-written explanations.">
+<meta name="author" content="Megha Sharma">
+<meta property="og:title" content="Megha Sharma | Business Analytics Research Portfolio">
+<meta property="og:description" content="From Prediction to Action: how explanations of predictive models shape managers' customer-retention decisions. Projects, research interests and background.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://megghasharma.github.io/">
+<meta name="theme-color" content="#08090e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300d4ff'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='%2308090e'%3EMS%3C/text%3E%3C/svg%3E">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg:#08090e;--bg2:#0e1018;--bg3:#141620;--border:#1e2235;--text:#e6e8f0;--text2:#9298b4;--text3:#5a6080;
-    --cyan:#00d4ff;--cyan-dim:rgba(0,212,255,0.1);--violet:#7c3aed;--violet-dim:rgba(124,58,237,0.1);
+    --cyan:#00d4ff;--cyan-dim:rgba(0,212,255,0.1);--violet:#7c3aed;--violet-soft:#a78bfa;--violet-dim:rgba(124,58,237,0.1);
     --rose:#f43f5e;--rose-dim:rgba(244,63,94,0.1);--emerald:#10b981;--emerald-dim:rgba(16,185,129,0.1);
     --amber:#f59e0b;--amber-dim:rgba(245,158,11,0.1);--grad:linear-gradient(135deg,#00d4ff,#7c3aed);
   }
   *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
   body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+  a{color:inherit;}
+  .ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;}
   .bg-mesh{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 600px 400px at 20% 10%,rgba(0,212,255,0.06),transparent),radial-gradient(ellipse 500px 500px at 80% 80%,rgba(124,58,237,0.05),transparent);}
   .grid-lines{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.03;background-image:linear-gradient(rgba(255,255,255,0.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.2) 1px,transparent 1px);background-size:80px 80px;}
-  .site{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:40px 24px 60px;}
-  .hero{text-align:center;padding:60px 20px 50px;margin-bottom:48px;animation:fadeUp 0.8s ease-out;}
+
+  .topnav{position:sticky;top:0;z-index:10;background:rgba(8,9,14,0.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border);}
+  .topnav .in{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:14px;}
+  .brand .mono{width:30px;height:30px;border-radius:8px;background:var(--grad);color:#08090e;display:grid;place-items:center;font-size:12px;font-weight:800;}
+  .navlinks{display:flex;gap:4px;flex-wrap:wrap;}
+  .navlinks a{font-size:12px;font-weight:500;color:var(--text2);text-decoration:none;padding:6px 12px;border-radius:8px;transition:all 0.2s;}
+  .navlinks a:hover,.navlinks a.active{color:var(--cyan);background:var(--cyan-dim);}
+
+  .site{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:24px 24px 60px;}
+  .hero{text-align:center;padding:56px 20px 44px;margin-bottom:40px;animation:fadeUp 0.8s ease-out;}
   .hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--cyan-dim);color:var(--cyan);padding:6px 16px;border-radius:24px;font-size:12px;font-weight:600;border:1px solid rgba(0,212,255,0.15);margin-bottom:20px;letter-spacing:0.5px;}
   .hero-badge .dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;animation:pulse 2s infinite;}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
   @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-  .hero h1{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-1.5px;line-height:1.15;margin-bottom:16px;}
+  .hero h1{font-size:clamp(34px,5vw,54px);font-weight:800;letter-spacing:-1.5px;line-height:1.15;margin-bottom:10px;}
   .hero h1 .grad{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-  .hero p{font-size:17px;color:var(--text2);max-width:640px;margin:0 auto 24px;line-height:1.7;}
+  .hero .tagline{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;letter-spacing:0.2px;}
+  .hero p{font-size:16px;color:var(--text2);max-width:700px;margin:0 auto 26px;line-height:1.75;}
   .hero-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
-  .hero-links a{display:inline-flex;align-items:center;gap:6px;padding:10px 22px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;transition:all 0.3s;}
+  .hero-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;transition:all 0.3s;}
   .hero-links .primary{background:var(--grad);color:#000;}
   .hero-links .primary:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,212,255,0.3);}
   .hero-links .secondary{background:var(--bg3);color:var(--text2);border:1px solid var(--border);}
   .hero-links .secondary:hover{border-color:var(--cyan);color:var(--cyan);}
-  .section{margin-bottom:48px;animation:fadeUp 0.6s ease-out;}
+
+  .section{margin-bottom:52px;scroll-margin-top:72px;}
   .section-title{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--cyan);font-weight:600;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
   .section-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(0,212,255,0.3),transparent);}
-  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:36px;}
+
+  .research{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:30px;position:relative;overflow:hidden;}
+  .research::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .research .kicker{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--violet-soft);font-weight:600;margin-bottom:8px;}
+  .research h2{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-0.5px;margin-bottom:10px;}
+  .research .question{font-size:16px;color:var(--text);line-height:1.7;max-width:880px;margin-bottom:24px;}
+  .research .question em{color:var(--cyan);font-style:normal;}
+  .r-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;margin-bottom:24px;}
+  .origin{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:20px;}
+  .origin h3,.interests h3{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+  .origin h3 .ic{color:var(--amber);}
+  .interests h3 .ic{color:var(--cyan);}
+  .origin p{font-size:13.5px;color:var(--text2);line-height:1.75;}
+  .origin p + p{margin-top:10px;}
+  .interests{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:20px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chips span{padding:6px 12px;border-radius:20px;font-size:12px;font-weight:500;background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.25);color:#c4b5fd;}
+  .interests .note{font-size:12px;color:var(--text3);line-height:1.6;margin-top:14px;}
+  .studies{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .study{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:20px;transition:all 0.3s;}
+  .study:hover{border-color:rgba(0,212,255,0.35);transform:translateY(-3px);}
+  .study .s-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .study .s-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;}
+  .study .s-icon .ic{width:18px;height:18px;}
+  .study .s-num{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--text3);text-transform:uppercase;letter-spacing:1px;}
+  .study h4{font-size:14px;font-weight:700;margin-bottom:8px;line-height:1.4;}
+  .study p{font-size:12.5px;color:var(--text2);line-height:1.65;}
+
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;}
   .stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;transition:all 0.3s;position:relative;overflow:hidden;}
   .stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:0;transition:opacity 0.3s;}
   .stat-card:hover{border-color:rgba(0,212,255,0.3);transform:translateY(-3px);}
   .stat-card:hover::before{opacity:1;}
-  .stat-val{font-size:32px;font-weight:800;font-family:'JetBrains Mono';margin-bottom:4px;}
-  .stat-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;}
-  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;}
-  .project-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;transition:all 0.3s;position:relative;overflow:hidden;}
-  .project-card:hover{border-color:rgba(124,58,237,0.4);transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,0.3);}
-  .project-card .p-icon{font-size:28px;margin-bottom:12px;}
-  .project-card h3{font-size:16px;font-weight:700;margin-bottom:8px;}
-  .project-card p{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:14px;}
+  .stat-val{font-size:32px;font-weight:800;font-family:'JetBrains Mono',monospace;margin-bottom:4px;}
+  .stat-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;line-height:1.5;}
+
+  .charts-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .chart-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:22px;}
+  .chart-card h3{font-size:14px;font-weight:600;margin-bottom:4px;}
+  .chart-card .sub{font-size:11px;color:var(--text3);margin-bottom:16px;line-height:1.5;}
+  .chart-wrap{position:relative;width:100%;height:240px;}
+
+  .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .project-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all 0.3s;display:flex;flex-direction:column;}
+  .project-card:hover{border-color:rgba(124,58,237,0.45);transform:translateY(-4px);box-shadow:0 10px 32px rgba(0,0,0,0.35);}
+  .p-shot{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--border);background:var(--bg3);}
+  .p-shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform 0.5s;}
+  .project-card:hover .p-shot img{transform:scale(1.04);}
+  .p-shot .view{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:5px 10px;border-radius:8px;background:rgba(8,9,14,0.85);border:1px solid var(--border);color:var(--text);opacity:0;transition:opacity 0.3s;}
+  .project-card:hover .p-shot .view{opacity:1;}
+  .p-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1;}
+  .p-title{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .p-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;}
+  .p-title h3{font-size:16px;font-weight:700;}
+  .p-body p{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:14px;flex:1;}
   .project-tech{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
-  .project-tech span{padding:3px 10px;border-radius:6px;font-size:10px;font-weight:600;background:var(--violet-dim);color:var(--violet);border:1px solid rgba(124,58,237,0.15);}
+  .project-tech span{padding:3px 10px;border-radius:6px;font-size:10px;font-weight:600;background:var(--violet-dim);color:var(--violet-soft);border:1px solid rgba(124,58,237,0.2);}
   .project-links{display:flex;gap:10px;}
-  .project-links a{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;transition:all 0.2s;}
+  .project-links a{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;transition:all 0.2s;}
+  .project-links .ic{width:14px;height:14px;}
   .project-links .demo{background:var(--cyan-dim);color:var(--cyan);border:1px solid rgba(0,212,255,0.2);}
   .project-links .demo:hover{background:rgba(0,212,255,0.2);}
   .project-links .code{background:var(--bg3);color:var(--text2);border:1px solid var(--border);}
-  .project-links .code:hover{border-color:var(--text2);}
-  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;}
+  .project-links .code:hover{border-color:var(--text2);color:var(--text);}
+
+  .bg-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .timeline-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:22px;}
+  .timeline-card h3{font-size:13px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:1px;}
+  .tl{list-style:none;position:relative;padding-left:22px;}
+  .tl::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,rgba(0,212,255,0.5),rgba(124,58,237,0.3));border-radius:2px;}
+  .tl li{position:relative;padding-bottom:16px;}
+  .tl li:last-child{padding-bottom:0;}
+  .tl li::before{content:'';position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);}
+  .tl .when{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--text3);margin-bottom:3px;}
+  .tl .what{font-size:13.5px;font-weight:600;line-height:1.45;}
+  .tl .where{font-size:12.5px;color:var(--text2);line-height:1.5;}
+  .tl .detail{font-size:12px;color:var(--text3);line-height:1.55;margin-top:3px;}
+
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
   .skill-group{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px;}
   .skill-group h4{font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
   .skill-tags{display:flex;flex-wrap:wrap;gap:6px;}
   .skill-tags span{padding:5px 12px;border-radius:8px;font-size:12px;font-weight:500;background:rgba(255,255,255,0.03);border:1px solid var(--border);color:var(--text2);transition:all 0.2s;}
   .skill-tags span:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-dim);}
   .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}
-  .cert-item{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;transition:all 0.2s;}
-  .cert-item:hover{border-color:rgba(0,212,255,0.3);}
-  .charts-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:36px;}
-  .chart-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:22px;}
-  .chart-card h3{font-size:14px;font-weight:600;margin-bottom:4px;}
-  .chart-card .sub{font-size:11px;color:var(--text3);margin-bottom:16px;}
-  .chart-wrap{position:relative;width:100%;height:240px;}
-  .chart-wrap canvas{position:absolute;top:0;left:0;width:100%!important;height:100%!important;}
+  .cert-item{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;font-size:13px;color:var(--text2);transition:all 0.2s;}
+  .cert-item .ic{color:var(--amber);width:18px;height:18px;}
+  .cert-item:hover{border-color:rgba(0,212,255,0.3);color:var(--text);}
+
   .footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);margin-top:40px;}
   .footer p{font-size:13px;color:var(--text3);}
-  .footer a{color:var(--cyan);text-decoration:none;}
-  .footer .social-links{display:flex;gap:14px;justify-content:center;margin-top:14px;}
-  .footer .social-links a{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--text2);font-weight:500;transition:all 0.2s;}
+  .footer .social-links{display:flex;gap:14px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+  .footer .social-links a{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--text2);font-weight:500;text-decoration:none;transition:all 0.2s;}
   .footer .social-links a:hover{border-color:var(--cyan);color:var(--cyan);}
-  @media(max-width:768px){.charts-row{grid-template-columns:1fr;}.projects-grid{grid-template-columns:1fr;}.hero h1{font-size:32px;}}
+
+  @media(max-width:960px){.projects-grid{grid-template-columns:1fr 1fr;}.studies{grid-template-columns:1fr;}.r-grid{grid-template-columns:1fr;}}
+  @media(max-width:768px){.charts-row,.bg-grid,.projects-grid{grid-template-columns:1fr;}.hero{padding:36px 4px 30px;}.research{padding:22px 18px;}.navlinks{display:none;}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
 </style>
 </head>
 <body>
+<!-- Icons from Lucide (https://lucide.dev), lucide-static v0.460.0. ISC License. Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022. Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies. -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /><circle cx="12" cy="8" r="6" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></symbol>
+<symbol id="i-brain-circuit" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" /><path d="M9 13a4.5 4.5 0 0 0 3-4" /><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" /><path d="M3.477 10.896a4 4 0 0 1 .585-.396" /><path d="M6 18a4 4 0 0 1-1.967-.516" /><path d="M12 13h4" /><path d="M12 18h6a2 2 0 0 1 2 2v1" /><path d="M12 8h8" /><path d="M16 8V5a2 2 0 0 1 2-2" /><circle cx="16" cy="13" r=".5" /><circle cx="18" cy="3" r=".5" /><circle cx="20" cy="21" r=".5" /><circle cx="20" cy="8" r=".5" /></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /><rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+<symbol id="i-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /><path d="M10 6h4" /><path d="M10 10h4" /><path d="M10 14h4" /><path d="M10 18h4" /></symbol>
+<symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" /><path d="M8.5 2h7" /><path d="M7 16h10" /></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+<symbol id="i-landmark" viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22" /><line x1="6" x2="6" y1="18" y2="11" /><line x1="10" x2="10" y1="18" y2="11" /><line x1="14" x2="14" y1="18" y2="11" /><line x1="18" x2="18" y1="18" y2="11" /><polygon points="12 2 20 7 4 7" /></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+<symbol id="i-microscope" viewBox="0 0 24 24"><path d="M6 18h8" /><path d="M3 22h18" /><path d="M14 22a7 7 0 1 0 0-14h-1" /><path d="M9 14h2" /><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></symbol>
+<symbol id="i-user-minus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><line x1="22" x2="16" y1="11" y2="11" /></symbol>
+</svg>
 <div class="bg-mesh"></div>
 <div class="grid-lines"></div>
-<div class="site">
-  <div class="hero">
-    <div class="hero-badge"><span class="dot"></span> Open to Opportunities</div>
-    <h1>Hi, I'm <span class="grad">Megha Sharma</span></h1>
-    <p>Business analyst with 6+ years in business intelligence and requirements analysis, and an MSc in Management (Business Analytics) with Distinction from Swansea University. I build ML models, integrate AI for business insights, and turn data into decisions.</p>
+
+<nav class="topnav" aria-label="Sections">
+  <div class="in">
+    <a class="brand" href="#top"><span class="mono">MS</span>Megha Sharma</a>
+    <div class="navlinks">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#background">Background</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="site" id="top">
+  <header class="hero">
+    <div class="hero-badge"><span class="dot"></span> Applying for PhD study, October 2027 entry</div>
+    <h1><span class="grad">Megha Sharma</span></h1>
+    <div class="tagline">Business analytics, explainable AI and managerial decision-making</div>
+    <p>Business analyst with over four years in business intelligence and requirements analysis, and an MSc Management (Business Analytics) with Distinction from Swansea University. My research interest is the step from prediction to action: how managers use model outputs and AI-written explanations when they make customer-retention decisions.</p>
     <div class="hero-links">
-      <a href="https://github.com/megghasharma" target="_blank" class="primary">View GitHub</a>
-      <a href="https://www.linkedin.com/in/megha-sharma-6a47861a9/" target="_blank" class="secondary">LinkedIn</a>
-      <a href="mailto:megghamsharma@gmail.com" class="secondary">Contact Me</a>
+      <a href="#research" class="primary"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg> Research interests</a>
+      <a href="https://github.com/megghasharma" target="_blank" rel="noopener" class="secondary"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+      <a href="https://www.linkedin.com/in/megha-sharma-6a47861a9/" target="_blank" rel="noopener" class="secondary"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
+      <a href="mailto:megghamsharma@gmail.com" class="secondary"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Email</a>
     </div>
-  </div>
+  </header>
 
-  <div class="section">
-    <div class="section-title">Key Numbers</div>
+  <section class="section" id="research">
+    <div class="section-title">Research interests</div>
+    <div class="research">
+      <div class="kicker">Proposed PhD topic</div>
+      <h2>From Prediction to Action</h2>
+      <p class="question">Churn models can flag which customers are likely to leave, but someone still has to decide what to do. I want to find out whether explanations written by large language models help managers make better retention decisions, <em>or make weak analysis more persuasive</em>.</p>
+      <div class="r-grid">
+        <div class="origin">
+          <h3><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg> Where the question came from</h3>
+          <p>In our MSc consultancy project on customer retention, my team analysed survey data from 2,495 UK respondents, built a loyalty regression (R&sup2; = 0.81) and found that negative sentiment was the strongest predictor of churn. The client's analytics were mostly descriptive, with churn reported only after customers had left, so we recommended moving to predictive models.</p>
+          <p>In my reflection on the project I concluded that analytical insights alone are not enough without the organisational structure to deliver them. My own work has always sat at that point, building the dashboards and business cases that managers used to make decisions. That is the step I want to study: what managers actually do with a prediction.</p>
+        </div>
+        <div class="interests">
+          <h3><svg class="ic" aria-hidden="true"><use href="#i-microscope"/></svg> Areas</h3>
+          <div class="chips">
+            <span>Predictive analytics</span><span>Explainable AI</span><span>Human-AI decision-making</span><span>Reliance on algorithmic advice</span><span>Customer retention</span><span>Uplift modelling</span><span>Online and field experiments</span><span>Information systems</span>
+          </div>
+          <p class="note">The full proposal sets out three studies. I tailor it to each programme, for example towards management science, information systems or marketing.</p>
+        </div>
+      </div>
+      <div class="studies">
+        <div class="study">
+          <div class="s-head"><div class="s-icon" style="background:var(--cyan-dim);color:var(--cyan)"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></div><div class="s-num">Study 1</div></div>
+          <h4>What makes a churn model actionable?</h4>
+          <p>Compare logistic regression, gradient-boosted trees, survival and uplift models on public churn benchmarks, judged on the expected profit of targeting as well as on AUC.</p>
+        </div>
+        <div class="study">
+          <div class="s-head"><div class="s-icon" style="background:var(--violet-dim);color:var(--violet-soft)"><svg class="ic" aria-hidden="true"><use href="#i-flask-conical"/></svg></div><div class="s-num">Study 2</div></div>
+          <h4>Do LLM explanations improve decisions?</h4>
+          <p>A pre-registered online experiment with practising managers and analysts: risk score only, score with a SHAP chart, an LLM narrative, and an LLM narrative with an uncertainty cue. Some explanations are subtly wrong.</p>
+        </div>
+        <div class="study">
+          <div class="s-head"><div class="s-icon" style="background:var(--emerald-dim);color:var(--emerald)"><svg class="ic" aria-hidden="true"><use href="#i-building-2"/></svg></div><div class="s-num">Study 3</div></div>
+          <h4>Does it work in the field?</h4>
+          <p>A staggered rollout of an LLM-explained retention dashboard in a partner firm, compared with a standard dashboard, plus interviews with managers on trust and use.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Key numbers</div>
     <div class="stats-grid">
-      <div class="stat-card"><div class="stat-val" style="color:var(--emerald)">6+</div><div class="stat-label">Years in BI and Business Analysis</div></div>
-      <div class="stat-card"><div class="stat-val" style="color:var(--cyan)">2,495</div><div class="stat-label">Survey Respondents Analysed (MSc Consultancy Project)</div></div>
-      <div class="stat-card"><div class="stat-val" style="color:var(--violet)">0.81</div><div class="stat-label">R&sup2; of Loyalty-Driver Regression</div></div>
-      <div class="stat-card"><div class="stat-val" style="color:var(--rose)">0.816</div><div class="stat-label">Churn Model ROC-AUC (Held-Out Data)</div></div>
-      <div class="stat-card"><div class="stat-val" style="color:var(--amber)">120+</div><div class="stat-label">MSc Students Represented as Student Rep</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--emerald)">4+</div><div class="stat-label">Years in BI and business analysis</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--cyan)">2,495</div><div class="stat-label">Survey respondents analysed (MSc consultancy project)</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--violet-soft)">0.81</div><div class="stat-label">R&sup2; of loyalty-driver regression</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--rose)">0.816</div><div class="stat-label">Churn model ROC-AUC (held-out data)</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--amber)">120+</div><div class="stat-label">MSc students represented as Student Rep</div></div>
     </div>
-  </div>
+  </section>
 
-  <div class="section">
-    <div class="section-title">Project Model Metrics</div>
-    <div class="charts-row">
-      <div class="chart-card"><h3>ROC-AUC by Project</h3><div class="sub">Logistic regression on each project's synthetic data. 1.0 is a perfect ranking, 0.5 is chance.</div><div class="chart-wrap"><canvas id="aucChart"></canvas></div></div>
-      <div class="chart-card"><h3>Found in the Top 20% by Risk</h3><div class="sub">Share of churners or defaults in the held-out test set among the 20% of cases each model rates riskiest</div><div class="chart-wrap"><canvas id="captureChart"></canvas></div></div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">Featured Projects</div>
+  <section class="section" id="projects">
+    <div class="section-title">Featured projects</div>
     <div class="projects-grid">
-      <div class="project-card"><div class="p-icon">🔮</div><h3>AI Churn Predictor</h3><p>Churn model (ROC-AUC 0.816 on held-out data) for a synthetic UK car rental customer base, with Claude turning each risk score into retention suggestions that quote the data. 4-page Streamlit app.</p><div class="project-tech"><span>Python</span><span>scikit-learn</span><span>Claude API</span><span>Streamlit</span></div><div class="project-links"><a href="https://megghasharma.github.io/churn-predictor-ai/" target="_blank" class="demo">Live Demo</a><a href="https://github.com/megghasharma/churn-predictor-ai" target="_blank" class="code">⌨️ Code</a></div></div>
-      <div class="project-card"><div class="p-icon">🏦</div><h3>AI Credit Risk Engine</h3><p>Default-risk scoring of synthetic small-business loans (ROC-AUC 0.84 in cross-validation, 0.78 on held-out data), with Claude writing plain-English decision reports. The dashboard runs the real model in the browser.</p><div class="project-tech"><span>Python</span><span>scikit-learn</span><span>Claude API</span><span>Streamlit</span></div><div class="project-links"><a href="https://megghasharma.github.io/credit-risk-ai/" target="_blank" class="demo">Live Demo</a><a href="https://github.com/megghasharma/credit-risk-ai" target="_blank" class="code">⌨️ Code</a></div></div>
-      <div class="project-card"><div class="p-icon">🤖</div><h3>Business Insights Agent</h3><p>AI agent that answers business questions about a CSV in plain English: Claude chooses pandas tools to inspect and query the data, flag anomalies and summarise findings.</p><div class="project-tech"><span>Python</span><span>Claude API</span><span>Tool Use</span><span>Pandas</span></div><div class="project-links"><a href="https://megghasharma.github.io/business-insights-agent/" target="_blank" class="demo">Live Demo</a><a href="https://github.com/megghasharma/business-insights-agent" target="_blank" class="code">⌨️ Code</a></div></div>
+      <div class="project-card">
+        <a class="p-shot" href="https://megghasharma.github.io/churn-predictor-ai/" target="_blank" rel="noopener"><img src="assets/churn.png" alt="Churn predictor dashboard: customers, churn rate and test ROC-AUC" loading="lazy"><span class="view"><svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg> Open dashboard</span></a>
+        <div class="p-body">
+          <div class="p-title"><div class="p-icon" style="background:var(--rose-dim);color:var(--rose)"><svg class="ic" aria-hidden="true"><use href="#i-user-minus"/></svg></div><h3>AI Churn Predictor</h3></div>
+          <p>Churn model (ROC-AUC 0.816 on held-out data) for a synthetic UK car rental customer base, with Claude turning each risk score into retention suggestions that quote the data. 4-page Streamlit app.</p>
+          <div class="project-tech"><span>Python</span><span>scikit-learn</span><span>Claude API</span><span>Streamlit</span></div>
+          <div class="project-links"><a href="https://megghasharma.github.io/churn-predictor-ai/" target="_blank" rel="noopener" class="demo"><svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg> Live demo</a><a href="https://github.com/megghasharma/churn-predictor-ai" target="_blank" rel="noopener" class="code"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg> Code</a></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <a class="p-shot" href="https://megghasharma.github.io/credit-risk-ai/" target="_blank" rel="noopener"><img src="assets/credit.png" alt="Credit risk dashboard: applications, default rate and test ROC-AUC" loading="lazy"><span class="view"><svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg> Open dashboard</span></a>
+        <div class="p-body">
+          <div class="p-title"><div class="p-icon" style="background:var(--amber-dim);color:var(--amber)"><svg class="ic" aria-hidden="true"><use href="#i-landmark"/></svg></div><h3>AI Credit Risk Engine</h3></div>
+          <p>Default-risk scoring of synthetic small-business loans (ROC-AUC 0.84 in cross-validation, 0.78 on held-out data), with Claude writing plain-English decision reports. The dashboard runs the real model in the browser.</p>
+          <div class="project-tech"><span>Python</span><span>scikit-learn</span><span>Claude API</span><span>Streamlit</span></div>
+          <div class="project-links"><a href="https://megghasharma.github.io/credit-risk-ai/" target="_blank" rel="noopener" class="demo"><svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg> Live demo</a><a href="https://github.com/megghasharma/credit-risk-ai" target="_blank" rel="noopener" class="code"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg> Code</a></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <a class="p-shot" href="https://megghasharma.github.io/business-insights-agent/" target="_blank" rel="noopener"><img src="assets/agent.png" alt="Business insights agent walkthrough: tool calls and the agent's answer" loading="lazy"><span class="view"><svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg> Open walkthrough</span></a>
+        <div class="p-body">
+          <div class="p-title"><div class="p-icon" style="background:var(--violet-dim);color:var(--violet-soft)"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></div><h3>Business Insights Agent</h3></div>
+          <p>AI agent that answers business questions about a CSV in plain English: Claude chooses pandas tools to inspect and query the data, flag anomalies and summarise findings.</p>
+          <div class="project-tech"><span>Python</span><span>Claude API</span><span>Tool use</span><span>pandas</span></div>
+          <div class="project-links"><a href="https://megghasharma.github.io/business-insights-agent/" target="_blank" rel="noopener" class="demo"><svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg> Live demo</a><a href="https://github.com/megghasharma/business-insights-agent" target="_blank" rel="noopener" class="code"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg> Code</a></div>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="section">
-    <div class="section-title">Tech Stack</div>
+  <section class="section">
+    <div class="section-title">Project model metrics</div>
+    <div class="charts-row">
+      <div class="chart-card"><h3>ROC-AUC by project</h3><div class="sub">Logistic regression on each project's synthetic data. 1.0 is a perfect ranking, 0.5 is chance.</div><div class="chart-wrap"><canvas id="aucChart" role="img" aria-label="ROC-AUC: churn predictor 0.816 held-out and 0.816 cross-validated; credit risk engine 0.784 held-out and 0.840 cross-validated"></canvas></div></div>
+      <div class="chart-card"><h3>Found in the top 20% by risk</h3><div class="sub">Share of churners or defaults in the held-out test set among the 20% of cases each model rates riskiest</div><div class="chart-wrap"><canvas id="captureChart" role="img" aria-label="Top 20% by risk: 55.8% of churners and 58.5% of defaults"></canvas></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="background">
+    <div class="section-title">Background</div>
+    <div class="bg-grid">
+      <div class="timeline-card">
+        <h3><span style="color:var(--cyan)"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg></span> Experience</h3>
+        <ul class="tl">
+          <li><div class="when">May 2026 to Jul 2026</div><div class="what">Business Analyst and QA Specialist</div><div class="where">Cooperating System Ltd, Swansea, UK</div><div class="detail">Requirements, user stories, acceptance criteria and UAT for a civic-tech CRM platform.</div></li>
+          <li><div class="when">Apr 2025 to Mar 2026</div><div class="what">Business Analyst</div><div class="where">Fair Choice Cash &amp; Carry Ltd, Port Talbot, UK</div><div class="detail">Power BI and Excel dashboards for sales, margin and stock KPIs used in weekly leadership reviews.</div></li>
+          <li><div class="when">Jul 2021 to Nov 2024</div><div class="what">Business Intelligence Specialist</div><div class="where">M&amp;C Builder &amp; Developer Pvt Ltd, India</div><div class="detail">SQL data pipelines and Power BI and Tableau dashboards for finance, projects and sales.</div></li>
+        </ul>
+      </div>
+      <div class="timeline-card">
+        <h3><span style="color:var(--violet-soft)"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span> Education and leadership</h3>
+        <ul class="tl">
+          <li><div class="when">Jan 2025 to Jan 2026</div><div class="what">MSc Management (Business Analytics), Distinction</div><div class="where">Swansea University, UK</div></li>
+          <li><div class="when">Feb 2025 to Mar 2026</div><div class="what">Student Representative, MSc Management</div><div class="where">Swansea University, UK</div><div class="detail">Represented 120+ MSc Management students.</div></li>
+          <li><div class="when">2015 to 2018</div><div class="what">BSc (Hons) Physics, First Division</div><div class="where">University of Delhi, India</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="section-title">Methods and tools</div>
     <div class="skills-grid">
-      <div class="skill-group"><h4><span style="color:var(--cyan)">📊</span> Analytics</h4><div class="skill-tags"><span>Power BI</span><span>Tableau</span><span>Advanced Excel</span><span>Regression &amp; Cluster Analysis</span></div></div>
-      <div class="skill-group"><h4><span style="color:var(--violet)">💻</span> Programming</h4><div class="skill-tags"><span>Python</span><span>SQL</span><span>R</span><span>MATLAB</span></div></div>
-      <div class="skill-group"><h4><span style="color:var(--emerald)">🤖</span> ML & AI</h4><div class="skill-tags"><span>scikit-learn</span><span>Claude API</span><span>Tool Use &amp; Agents</span><span>MCP</span><span>Streamlit</span><span>Plotly</span></div></div>
-      <div class="skill-group"><h4><span style="color:var(--amber)">📋</span> Business</h4><div class="skill-tags"><span>Requirements Gathering</span><span>BPMN Process Mapping</span><span>Stakeholder Management</span><span>Agile</span><span>UAT</span><span>Financial Modelling</span></div></div>
+      <div class="skill-group"><h4><span style="color:var(--cyan)"><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg></span> Analytics</h4><div class="skill-tags"><span>Power BI</span><span>Tableau</span><span>Advanced Excel</span><span>Regression &amp; Cluster Analysis</span></div></div>
+      <div class="skill-group"><h4><span style="color:var(--violet-soft)"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span> Programming</h4><div class="skill-tags"><span>Python</span><span>SQL</span><span>R</span><span>MATLAB</span></div></div>
+      <div class="skill-group"><h4><span style="color:var(--emerald)"><svg class="ic" aria-hidden="true"><use href="#i-brain-circuit"/></svg></span> ML &amp; AI</h4><div class="skill-tags"><span>scikit-learn</span><span>Claude API</span><span>Tool Use &amp; Agents</span><span>MCP</span><span>Streamlit</span><span>Plotly</span></div></div>
+      <div class="skill-group"><h4><span style="color:var(--amber)"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg></span> Business</h4><div class="skill-tags"><span>Requirements Gathering</span><span>BPMN Process Mapping</span><span>Stakeholder Management</span><span>Agile</span><span>UAT</span><span>Financial Modelling</span></div></div>
     </div>
-  </div>
+  </section>
 
-  <div class="section">
+  <section class="section">
     <div class="section-title">Certifications</div>
     <div class="cert-grid">
-      <div class="cert-item"><span>🏅</span><span>AI Fluency (Anthropic)</span></div>
-      <div class="cert-item"><span>🏅</span><span>Claude with the Anthropic API (Anthropic)</span></div>
-      <div class="cert-item"><span>🏅</span><span>MCP Advanced Topics (Anthropic)</span></div>
-      <div class="cert-item"><span>🏅</span><span>Introduction to Agent Skills (Anthropic)</span></div>
-      <div class="cert-item"><span>🏅</span><span>Python Programming (Level 4) CPD, Swansea University</span></div>
-      <div class="cert-item"><span>🏅</span><span>Foundations: Data, Data, Everywhere (Google)</span></div>
+      <div class="cert-item"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg><span>AI Fluency (Anthropic)</span></div>
+      <div class="cert-item"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg><span>Claude with the Anthropic API (Anthropic)</span></div>
+      <div class="cert-item"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg><span>MCP Advanced Topics (Anthropic)</span></div>
+      <div class="cert-item"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg><span>Introduction to Agent Skills (Anthropic)</span></div>
+      <div class="cert-item"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg><span>Python Programming (Level 4) CPD, Swansea University</span></div>
+      <div class="cert-item"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg><span>Foundations: Data, Data, Everywhere (Google)</span></div>
     </div>
-  </div>
+  </section>
 
-  <div class="footer">
+  <footer class="footer" id="contact">
     <p>Megha Sharma, MSc Management (Business Analytics) with Distinction, Swansea University</p>
     <div class="social-links">
-      <a href="https://github.com/megghasharma" target="_blank">GitHub</a>
-      <a href="https://www.linkedin.com/in/megha-sharma-6a47861a9/" target="_blank">LinkedIn</a>
-      <a href="mailto:megghamsharma@gmail.com">Email</a>
+      <a href="https://github.com/megghasharma" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+      <a href="https://www.linkedin.com/in/megha-sharma-6a47861a9/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
+      <a href="mailto:megghamsharma@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> megghamsharma@gmail.com</a>
     </div>
-  </div>
+  </footer>
 </div>
 
 <script>
+// Highlight the current section in the top navigation
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.navlinks a'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&map[e.target.id]){links.forEach(function(l){l.classList.remove('active');});map[e.target.id].classList.add('active');}});},{rootMargin:'-40% 0px -55% 0px'});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+})();
+
 // Figures from each repository's src/artifacts/metrics.json (test = held-out 20%, CV = 5-fold cross-validation)
-new Chart(document.getElementById('aucChart').getContext('2d'),{
-  type:'bar',
-  data:{
-    labels:['Churn Predictor','Credit Risk Engine'],
-    datasets:[
-      {label:'Held-out test',data:[0.816,0.784],backgroundColor:'#00d4ff',borderRadius:8},
-      {label:'Cross-validated',data:[0.816,0.840],backgroundColor:'#7c3aed',borderRadius:8}
-    ]
-  },
-  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#9298b4',font:{family:'Sora'}}}},scales:{x:{grid:{display:false},ticks:{color:'#9298b4',font:{family:'Sora',size:11}}},y:{grid:{color:'rgba(42,42,58,0.5)'},ticks:{color:'#9298b4',font:{family:'Sora'}},min:0.5,max:1}}}
-});
-new Chart(document.getElementById('captureChart').getContext('2d'),{
-  type:'bar',
-  data:{
-    labels:['Churn Predictor (churners)','Credit Risk Engine (defaults)'],
-    datasets:[{label:'Found in top 20%',data:[55.8,58.5],backgroundColor:['#10b981','#f59e0b'],borderRadius:8,barThickness:48}]
-  },
-  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.raw+'%';}}}},scales:{x:{grid:{display:false},ticks:{color:'#9298b4',font:{family:'Sora',size:11}}},y:{grid:{color:'rgba(42,42,58,0.5)'},ticks:{color:'#9298b4',font:{family:'Sora'},callback:function(v){return v+'%';}},min:0,max:100}}}
-});
+function drawCharts(){
+  if(typeof Chart==='undefined')return;
+  Chart.defaults.font.family="'Sora', sans-serif";
+  Chart.defaults.color='#9298b4';
+  new Chart(document.getElementById('aucChart').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['Churn Predictor','Credit Risk Engine'],
+      datasets:[
+        {label:'Held-out test',data:[0.816,0.784],backgroundColor:'#00d4ff',borderRadius:8},
+        {label:'Cross-validated',data:[0.816,0.840],backgroundColor:'#7c3aed',borderRadius:8}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,layout:{padding:{left:6,right:6}},plugins:{legend:{labels:{color:'#9298b4'}}},scales:{x:{grid:{display:false},ticks:{color:'#9298b4',font:{size:11}}},y:{grid:{color:'rgba(42,42,58,0.5)'},ticks:{color:'#9298b4',padding:6,stepSize:0.1,callback:function(v){return v.toFixed(1);}},min:0.5,max:1}}}
+  });
+  new Chart(document.getElementById('captureChart').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['Churn Predictor (churners)','Credit Risk Engine (defaults)'],
+      datasets:[{label:'Found in top 20%',data:[55.8,58.5],backgroundColor:['#10b981','#f59e0b'],borderRadius:8,barThickness:48}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,layout:{padding:{left:6,right:6}},plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.raw+'%';}}}},scales:{x:{grid:{display:false},ticks:{color:'#9298b4',font:{size:11}}},y:{grid:{color:'rgba(42,42,58,0.5)'},ticks:{color:'#9298b4',padding:6,callback:function(v){return v+'%';}},min:0,max:100}}}
+  });
+}
+// Wait for the web fonts so Chart.js measures axis labels with the right font
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(drawCharts);}else{window.addEventListener('load',drawCharts);}
 </script>
 </body>
 </html>
