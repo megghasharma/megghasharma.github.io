@@ -152,12 +152,38 @@
   .footer .social-links a{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--text2);font-weight:500;text-decoration:none;transition:all 0.2s;}
   .footer .social-links a:hover{border-color:var(--cyan);color:var(--cyan);}
 
+
+  .progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:20;pointer-events:none;}
+  .bg-mesh{animation:drift 26s ease-in-out infinite alternate;}
+  @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-4%,3%,0) scale(1.1)}}
+  .typed{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--cyan);min-height:24px;margin:-4px 0 16px;}
+  .typed .caret{display:inline-block;width:2px;height:1.05em;background:var(--cyan);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0}}
+  html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);}
+  html.js .reveal.in{opacity:1;transform:none;}
+  .flow-img{display:block;width:100%;height:auto;margin:22px 0 4px;}
+  .explorer-tabs{display:inline-flex;gap:4px;padding:4px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;margin-bottom:16px;}
+  .explorer-tabs button{font:inherit;font-size:12px;font-weight:600;color:var(--text2);background:transparent;border:0;padding:7px 14px;border-radius:7px;cursor:pointer;transition:all .2s;}
+  .explorer-tabs button:hover{color:var(--text);}
+  .explorer-tabs button[aria-selected="true"]{background:var(--cyan-dim);color:var(--cyan);}
+  .slider-row{display:flex;align-items:center;gap:14px;margin:2px 0 12px;font-size:12px;color:var(--text2);}
+  .slider-row input[type=range]{flex:1;accent-color:#00d4ff;cursor:pointer;}
+  .slider-out{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan);min-width:44px;text-align:right;}
+  .gain-text{font-size:13px;color:var(--text2);line-height:1.7;margin-top:12px;min-height:66px;}
+  .gain-text b{color:var(--text);}
+  .chart-wrap.tall{height:300px;}
+  .p-shot .play{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:5px 10px;border-radius:8px;background:rgba(8,9,14,0.85);border:1px solid var(--border);color:var(--text2);transition:opacity .3s;}
+  .project-card:hover .p-shot .play{opacity:0;}
+  @media(hover:none){.p-shot .play{display:none;}}
+  @media(prefers-reduced-motion:reduce){html.js .reveal{opacity:1;transform:none;}.typed .caret{display:none;}}
   @media(max-width:960px){.projects-grid{grid-template-columns:1fr 1fr;}.studies{grid-template-columns:1fr;}.r-grid{grid-template-columns:1fr;}}
   @media(max-width:768px){.charts-row,.bg-grid,.projects-grid{grid-template-columns:1fr;}.hero{padding:36px 4px 30px;}.research{padding:22px 18px;}.navlinks{display:none;}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');</script>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <!-- Icons from Lucide (https://lucide.dev), lucide-static v0.460.0. ISC License. Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022. Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies. -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
 <symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /><circle cx="12" cy="8" r="6" /></symbol>
@@ -177,6 +203,7 @@
 <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
 <symbol id="i-microscope" viewBox="0 0 24 24"><path d="M6 18h8" /><path d="M3 22h18" /><path d="M14 22a7 7 0 1 0 0-14h-1" /><path d="M9 14h2" /><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" /></symbol>
 <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></symbol>
 <symbol id="i-user-minus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><line x1="22" x2="16" y1="11" y2="11" /></symbol>
 </svg>
@@ -189,6 +216,7 @@
     <div class="navlinks">
       <a href="#research">Research</a>
       <a href="#projects">Projects</a>
+      <a href="#explorer">Explorer</a>
       <a href="#background">Background</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
@@ -201,6 +229,7 @@
     <div class="hero-badge"><span class="dot"></span> Applying for PhD study, October 2027 entry</div>
     <h1><span class="grad">Megha Sharma</span></h1>
     <div class="tagline">Business analytics, explainable AI and managerial decision-making</div>
+    <div class="typed" aria-hidden="true"><span id="typed"></span><span class="caret"></span></div>
     <p>Business analyst with over four years in business intelligence and requirements analysis, and an MSc Management (Business Analytics) with Distinction from Swansea University. My research interest is the step from prediction to action: how managers use model outputs and AI-written explanations when they make customer-retention decisions.</p>
     <div class="hero-links">
       <a href="#research" class="primary"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg> Research interests</a>
@@ -210,12 +239,13 @@
     </div>
   </header>
 
-  <section class="section" id="research">
+  <section class="section reveal" id="research">
     <div class="section-title">Research interests</div>
     <div class="research">
       <div class="kicker">Proposed PhD topic</div>
       <h2>From Prediction to Action</h2>
       <p class="question">Churn models can flag which customers are likely to leave, but someone still has to decide what to do. I want to find out whether explanations written by large language models help managers make better retention decisions, <em>or make weak analysis more persuasive</em>.</p>
+      <picture><source media="(max-width:700px)" srcset="assets/research-flow-vertical.svg"><img class="flow-img" src="assets/research-flow.svg" alt="From prediction to action: a model predicts churn risk, an explanation is shown, a manager decides, and the action and outcome are measured. My PhD question is whether the explanation leads to a better decision, or makes weak analysis more persuasive." loading="lazy"></picture>
       <div class="r-grid">
         <div class="origin">
           <h3><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg> Where the question came from</h3>
@@ -250,22 +280,22 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section reveal">
     <div class="section-title">Key numbers</div>
     <div class="stats-grid">
-      <div class="stat-card"><div class="stat-val" style="color:var(--emerald)">4+</div><div class="stat-label">Years in BI and business analysis</div></div>
-      <div class="stat-card"><div class="stat-val" style="color:var(--cyan)">2,495</div><div class="stat-label">Survey respondents analysed (MSc consultancy project)</div></div>
-      <div class="stat-card"><div class="stat-val" style="color:var(--violet-soft)">0.81</div><div class="stat-label">R&sup2; of loyalty-driver regression</div></div>
-      <div class="stat-card"><div class="stat-val" style="color:var(--rose)">0.816</div><div class="stat-label">Churn model ROC-AUC (held-out data)</div></div>
-      <div class="stat-card"><div class="stat-val" style="color:var(--amber)">120+</div><div class="stat-label">MSc students represented as Student Rep</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--emerald)" data-count>4+</div><div class="stat-label">Years in BI and business analysis</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--cyan)" data-count>2,495</div><div class="stat-label">Survey respondents analysed (MSc consultancy project)</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--violet-soft)" data-count>0.81</div><div class="stat-label">R&sup2; of loyalty-driver regression</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--rose)" data-count>0.816</div><div class="stat-label">Churn model ROC-AUC (held-out data)</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--amber)" data-count>120+</div><div class="stat-label">MSc students represented as Student Rep</div></div>
     </div>
   </section>
 
-  <section class="section" id="projects">
+  <section class="section reveal" id="projects">
     <div class="section-title">Featured projects</div>
     <div class="projects-grid">
       <div class="project-card">
-        <a class="p-shot" href="https://megghasharma.github.io/churn-predictor-ai/" target="_blank" rel="noopener"><img src="assets/churn.png" alt="Churn predictor dashboard: customers, churn rate and test ROC-AUC" loading="lazy"><span class="view"><svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg> Open dashboard</span></a>
+        <a class="p-shot" href="https://megghasharma.github.io/churn-predictor-ai/" target="_blank" rel="noopener"><img src="assets/churn.png" data-gif="assets/churn.gif" alt="Churn predictor dashboard: customers, churn rate and test ROC-AUC" loading="lazy"><span class="play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Hover to play</span><span class="view"><svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg> Open dashboard</span></a>
         <div class="p-body">
           <div class="p-title"><div class="p-icon" style="background:var(--rose-dim);color:var(--rose)"><svg class="ic" aria-hidden="true"><use href="#i-user-minus"/></svg></div><h3>AI Churn Predictor</h3></div>
           <p>Churn model (ROC-AUC 0.816 on held-out data) for a synthetic UK car rental customer base, with Claude turning each risk score into retention suggestions that quote the data. 4-page Streamlit app.</p>
@@ -274,7 +304,7 @@
         </div>
       </div>
       <div class="project-card">
-        <a class="p-shot" href="https://megghasharma.github.io/credit-risk-ai/" target="_blank" rel="noopener"><img src="assets/credit.png" alt="Credit risk dashboard: applications, default rate and test ROC-AUC" loading="lazy"><span class="view"><svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg> Open dashboard</span></a>
+        <a class="p-shot" href="https://megghasharma.github.io/credit-risk-ai/" target="_blank" rel="noopener"><img src="assets/credit.png" data-gif="assets/credit.gif" alt="Credit risk dashboard: applications, default rate and test ROC-AUC" loading="lazy"><span class="play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Hover to play</span><span class="view"><svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg> Open dashboard</span></a>
         <div class="p-body">
           <div class="p-title"><div class="p-icon" style="background:var(--amber-dim);color:var(--amber)"><svg class="ic" aria-hidden="true"><use href="#i-landmark"/></svg></div><h3>AI Credit Risk Engine</h3></div>
           <p>Default-risk scoring of synthetic small-business loans (ROC-AUC 0.84 in cross-validation, 0.78 on held-out data), with Claude writing plain-English decision reports. The dashboard runs the real model in the browser.</p>
@@ -283,7 +313,7 @@
         </div>
       </div>
       <div class="project-card">
-        <a class="p-shot" href="https://megghasharma.github.io/business-insights-agent/" target="_blank" rel="noopener"><img src="assets/agent.png" alt="Business insights agent walkthrough: tool calls and the agent's answer" loading="lazy"><span class="view"><svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg> Open walkthrough</span></a>
+        <a class="p-shot" href="https://megghasharma.github.io/business-insights-agent/" target="_blank" rel="noopener"><img src="assets/agent.png" data-gif="assets/agent.gif" alt="Business insights agent walkthrough: tool calls and the agent's answer" loading="lazy"><span class="play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Hover to play</span><span class="view"><svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg> Open walkthrough</span></a>
         <div class="p-body">
           <div class="p-title"><div class="p-icon" style="background:var(--violet-dim);color:var(--violet-soft)"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></div><h3>Business Insights Agent</h3></div>
           <p>AI agent that answers business questions about a CSV in plain English: Claude chooses pandas tools to inspect and query the data, flag anomalies and summarise findings.</p>
@@ -294,15 +324,23 @@
     </div>
   </section>
 
-  <section class="section">
-    <div class="section-title">Project model metrics</div>
+  <section class="section reveal" id="explorer">
+    <div class="section-title">Interactive model explorer</div>
+    <div class="explorer-tabs" role="tablist" aria-label="Project">
+      <button type="button" role="tab" aria-selected="true" data-p="churn">Churn Predictor</button>
+      <button type="button" role="tab" aria-selected="false" data-p="credit">Credit Risk Scoring</button>
+    </div>
     <div class="charts-row">
-      <div class="chart-card"><h3>ROC-AUC by project</h3><div class="sub">Logistic regression on each project's synthetic data. 1.0 is a perfect ranking, 0.5 is chance.</div><div class="chart-wrap"><canvas id="aucChart" role="img" aria-label="ROC-AUC: churn predictor 0.816 held-out and 0.816 cross-validated; credit risk engine 0.784 held-out and 0.840 cross-validated"></canvas></div></div>
-      <div class="chart-card"><h3>Found in the top 20% by risk</h3><div class="sub">Share of churners or defaults in the held-out test set among the 20% of cases each model rates riskiest</div><div class="chart-wrap"><canvas id="captureChart" role="img" aria-label="Top 20% by risk: 55.8% of churners and 58.5% of defaults"></canvas></div></div>
+      <div class="chart-card"><h3>ROC curves on held-out data</h3><div class="sub" id="rocSub"></div><div class="chart-wrap tall"><canvas id="rocChart" role="img" aria-label="ROC curves. Churn Predictor test ROC-AUC: logistic regression 0.816, random forest 0.800, gradient boosting 0.793. Credit Risk Scoring test ROC-AUC: logistic regression 0.784, random forest 0.785, gradient boosting 0.804."></canvas></div></div>
+      <div class="chart-card"><h3>Who would you contact first?</h3><div class="sub">Rank the held-out test set by the deployed model's predicted risk, then choose how far down the list to act. Drag the slider.</div>
+        <div class="slider-row"><label for="share">Share acted on</label><input type="range" id="share" min="1" max="100" value="20"><span class="slider-out" id="shareOut">20%</span></div>
+        <div class="chart-wrap"><canvas id="gainChart" role="img" aria-label="Cumulative gains. The 20% of cases with the highest predicted risk include 55.8% of churners in the Churn Predictor and 58.5% of defaults in Credit Risk Scoring."></canvas></div>
+        <p class="gain-text" id="gainText" aria-live="polite"></p>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="background">
+  <section class="section reveal" id="background">
     <div class="section-title">Background</div>
     <div class="bg-grid">
       <div class="timeline-card">
@@ -324,7 +362,7 @@
     </div>
   </section>
 
-  <section class="section" id="skills">
+  <section class="section reveal" id="skills">
     <div class="section-title">Methods and tools</div>
     <div class="skills-grid">
       <div class="skill-group"><h4><span style="color:var(--cyan)"><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg></span> Analytics</h4><div class="skill-tags"><span>Power BI</span><span>Tableau</span><span>Advanced Excel</span><span>Regression &amp; Cluster Analysis</span></div></div>
@@ -334,7 +372,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section reveal">
     <div class="section-title">Certifications</div>
     <div class="cert-grid">
       <div class="cert-item"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg><span>AI Fluency (Anthropic)</span></div>
@@ -366,33 +404,128 @@
   Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
 })();
 
-// Figures from each repository's src/artifacts/metrics.json (test = held-out 20%, CV = 5-fold cross-validation)
-function drawCharts(){
-  if(typeof Chart==='undefined')return;
-  Chart.defaults.font.family="'Sora', sans-serif";
-  Chart.defaults.color='#9298b4';
-  new Chart(document.getElementById('aucChart').getContext('2d'),{
-    type:'bar',
-    data:{
-      labels:['Churn Predictor','Credit Risk Engine'],
-      datasets:[
-        {label:'Held-out test',data:[0.816,0.784],backgroundColor:'#00d4ff',borderRadius:8},
-        {label:'Cross-validated',data:[0.816,0.840],backgroundColor:'#7c3aed',borderRadius:8}
-      ]
-    },
-    options:{responsive:true,maintainAspectRatio:false,layout:{padding:{left:6,right:6}},plugins:{legend:{labels:{color:'#9298b4'}}},scales:{x:{grid:{display:false},ticks:{color:'#9298b4',font:{size:11}}},y:{grid:{color:'rgba(42,42,58,0.5)'},ticks:{color:'#9298b4',padding:6,stepSize:0.1,callback:function(v){return v.toFixed(1);}},min:0.5,max:1}}}
-  });
-  new Chart(document.getElementById('captureChart').getContext('2d'),{
-    type:'bar',
-    data:{
-      labels:['Churn Predictor (churners)','Credit Risk Engine (defaults)'],
-      datasets:[{label:'Found in top 20%',data:[55.8,58.5],backgroundColor:['#10b981','#f59e0b'],borderRadius:8,barThickness:48}]
-    },
-    options:{responsive:true,maintainAspectRatio:false,layout:{padding:{left:6,right:6}},plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.raw+'%';}}}},scales:{x:{grid:{display:false},ticks:{color:'#9298b4',font:{size:11}}},y:{grid:{color:'rgba(42,42,58,0.5)'},ticks:{color:'#9298b4',padding:6,callback:function(v){return v+'%';}},min:0,max:100}}}
-  });
+// Held-out ROC curves and cumulative gains, computed from each repository's data and training code
+// (docs/dashboard_data.js and src/train_model.py in churn-predictor-ai and credit-risk-ai).
+var EXPLORER = {"churn":{"label":"Churn Predictor","what":"customers who churned","unit":"customers","verb":"Contacting","n":500,"pos":86,"models":[{"name":"Logistic Regression","auc":0.816,"cv":0.816,"selected":true,"roc":[[0.0,0.0],[0.002,0.0],[0.002,0.012],[0.007,0.012],[0.007,0.023],[0.012,0.023],[0.012,0.046],[0.015,0.046],[0.015,0.07],[0.019,0.07],[0.019,0.081],[0.022,0.081],[0.022,0.105],[0.024,0.105],[0.024,0.151],[0.034,0.151],[0.034,0.174],[0.036,0.174],[0.036,0.186],[0.039,0.186],[0.039,0.256],[0.041,0.256],[0.041,0.267],[0.043,0.267],[0.043,0.326],[0.046,0.326],[0.046,0.337],[0.048,0.337],[0.048,0.349],[0.053,0.349],[0.053,0.372],[0.058,0.372],[0.058,0.384],[0.072,0.384],[0.072,0.395],[0.075,0.395],[0.075,0.419],[0.082,0.419],[0.082,0.43],[0.087,0.43],[0.087,0.442],[0.094,0.442],[0.094,0.465],[0.097,0.465],[0.097,0.477],[0.104,0.477],[0.104,0.488],[0.106,0.488],[0.106,0.5],[0.114,0.5],[0.114,0.512],[0.118,0.512],[0.118,0.535],[0.123,0.535],[0.123,0.558],[0.126,0.558],[0.126,0.581],[0.128,0.581],[0.128,0.593],[0.152,0.593],[0.152,0.605],[0.155,0.605],[0.155,0.628],[0.167,0.628],[0.167,0.639],[0.172,0.639],[0.172,0.651],[0.176,0.651],[0.176,0.663],[0.184,0.663],[0.184,0.686],[0.191,0.686],[0.191,0.698],[0.227,0.698],[0.227,0.721],[0.266,0.721],[0.266,0.733],[0.278,0.733],[0.278,0.744],[0.283,0.744],[0.283,0.756],[0.295,0.756],[0.295,0.767],[0.312,0.767],[0.312,0.779],[0.319,0.779],[0.319,0.791],[0.336,0.791],[0.336,0.802],[0.357,0.802],[0.357,0.814],[0.365,0.814],[0.365,0.826],[0.374,0.826],[0.374,0.837],[0.411,0.837],[0.411,0.861],[0.469,0.861],[0.469,0.872],[0.476,0.872],[0.476,0.884],[0.5,0.884],[0.5,0.895],[0.517,0.895],[0.517,0.907],[0.519,0.907],[0.519,0.919],[0.543,0.919],[0.543,0.93],[0.592,0.93],[0.592,0.954],[0.604,0.954],[0.604,0.965],[0.647,0.965],[0.647,0.977],[0.696,0.977],[0.696,0.988],[0.727,0.988],[0.727,1.0],[1.0,1.0]]},{"name":"Random Forest","auc":0.8,"cv":0.773,"selected":false,"roc":[[0.0,0.0],[0.002,0.0],[0.005,0.0],[0.005,0.012],[0.007,0.012],[0.007,0.023],[0.01,0.023],[0.01,0.07],[0.012,0.07],[0.012,0.174],[0.015,0.174],[0.015,0.209],[0.022,0.209],[0.022,0.221],[0.024,0.221],[0.024,0.233],[0.029,0.233],[0.029,0.267],[0.041,0.267],[0.041,0.291],[0.046,0.291],[0.046,0.349],[0.048,0.349],[0.048,0.384],[0.058,0.384],[0.058,0.407],[0.06,0.407],[0.06,0.419],[0.068,0.419],[0.068,0.43],[0.075,0.43],[0.075,0.454],[0.077,0.454],[0.077,0.465],[0.08,0.465],[0.08,0.477],[0.085,0.477],[0.085,0.488],[0.097,0.488],[0.097,0.5],[0.099,0.5],[0.099,0.512],[0.104,0.512],[0.104,0.523],[0.109,0.523],[0.109,0.546],[0.118,0.546],[0.118,0.558],[0.13,0.558],[0.13,0.57],[0.152,0.57],[0.152,0.581],[0.155,0.581],[0.155,0.593],[0.159,0.593],[0.159,0.616],[0.164,0.616],[0.164,0.628],[0.174,0.628],[0.174,0.639],[0.203,0.639],[0.203,0.651],[0.21,0.651],[0.21,0.663],[0.222,0.663],[0.222,0.674],[0.232,0.674],[0.232,0.686],[0.237,0.686],[0.237,0.698],[0.287,0.698],[0.287,0.721],[0.312,0.721],[0.312,0.733],[0.316,0.733],[0.316,0.744],[0.331,0.744],[0.331,0.756],[0.341,0.756],[0.341,0.779],[0.374,0.779],[0.374,0.791],[0.406,0.791],[0.406,0.802],[0.466,0.802],[0.466,0.814],[0.473,0.814],[0.473,0.826],[0.478,0.826],[0.478,0.837],[0.481,0.837],[0.481,0.849],[0.502,0.849],[0.502,0.861],[0.507,0.861],[0.507,0.872],[0.51,0.872],[0.51,0.884],[0.539,0.884],[0.539,0.895],[0.543,0.895],[0.543,0.907],[0.546,0.907],[0.546,0.919],[0.556,0.919],[0.556,0.93],[0.575,0.93],[0.575,0.942],[0.715,0.942],[0.715,0.954],[0.722,0.954],[0.722,0.965],[0.734,0.965],[0.734,0.977],[0.766,0.977],[0.766,0.988],[0.814,0.988],[0.814,1.0],[1.0,1.0]]},{"name":"Gradient Boosting","auc":0.793,"cv":0.752,"selected":false,"roc":[[0.0,0.0],[0.0,0.012],[0.0,0.081],[0.002,0.081],[0.002,0.105],[0.005,0.105],[0.005,0.14],[0.012,0.14],[0.012,0.151],[0.019,0.151],[0.019,0.198],[0.027,0.198],[0.027,0.221],[0.029,0.221],[0.029,0.233],[0.039,0.233],[0.039,0.256],[0.056,0.256],[0.056,0.279],[0.065,0.279],[0.065,0.302],[0.077,0.302],[0.077,0.337],[0.082,0.337],[0.082,0.349],[0.089,0.349],[0.089,0.372],[0.101,0.372],[0.101,0.384],[0.106,0.384],[0.106,0.395],[0.109,0.395],[0.109,0.419],[0.118,0.419],[0.118,0.43],[0.13,0.43],[0.13,0.454],[0.14,0.454],[0.14,0.488],[0.152,0.488],[0.152,0.5],[0.164,0.5],[0.164,0.512],[0.172,0.512],[0.172,0.535],[0.188,0.535],[0.188,0.546],[0.201,0.546],[0.201,0.57],[0.203,0.57],[0.203,0.581],[0.21,0.581],[0.21,0.593],[0.217,0.593],[0.217,0.605],[0.244,0.605],[0.244,0.628],[0.254,0.628],[0.254,0.639],[0.261,0.639],[0.261,0.674],[0.273,0.674],[0.273,0.686],[0.275,0.686],[0.275,0.698],[0.28,0.698],[0.28,0.733],[0.285,0.733],[0.285,0.744],[0.304,0.744],[0.304,0.756],[0.314,0.756],[0.314,0.767],[0.316,0.767],[0.316,0.779],[0.348,0.779],[0.348,0.791],[0.365,0.791],[0.365,0.802],[0.367,0.802],[0.367,0.814],[0.387,0.814],[0.387,0.826],[0.411,0.826],[0.411,0.837],[0.427,0.837],[0.427,0.849],[0.442,0.849],[0.442,0.861],[0.449,0.861],[0.449,0.872],[0.476,0.872],[0.476,0.884],[0.483,0.884],[0.483,0.895],[0.485,0.895],[0.485,0.907],[0.524,0.907],[0.524,0.919],[0.56,0.919],[0.56,0.93],[0.568,0.93],[0.568,0.942],[0.594,0.942],[0.594,0.954],[0.597,0.954],[0.597,0.965],[0.63,0.965],[0.63,0.977],[0.734,0.977],[0.734,0.988],[0.744,0.988],[0.744,1.0],[1.0,1.0]]}],"gains":[0.0,2.3,4.7,8.1,11.6,15.1,17.4,22.1,26.7,31.4,34.9,37.2,38.4,39.5,41.9,44.2,46.5,48.8,50.0,53.5,55.8,59.3,59.3,60.5,62.8,64.0,66.3,68.6,69.8,69.8,69.8,70.9,72.1,72.1,72.1,73.3,74.4,75.6,76.7,76.7,79.1,79.1,80.2,80.2,81.4,82.6,83.7,83.7,83.7,86.0,86.0,86.0,86.0,86.0,87.2,88.4,88.4,89.5,89.5,91.9,91.9,93.0,93.0,93.0,93.0,93.0,95.3,96.5,96.5,96.5,96.5,97.7,97.7,97.7,97.7,98.8,98.8,98.8,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0]},"credit":{"label":"Credit Risk Scoring","what":"loans that defaulted","unit":"applications","verb":"Reviewing","n":300,"pos":41,"models":[{"name":"Logistic Regression","auc":0.784,"cv":0.84,"selected":true,"roc":[[0.0,0.0],[0.0,0.024],[0.0,0.171],[0.019,0.171],[0.019,0.268],[0.023,0.268],[0.023,0.293],[0.027,0.293],[0.027,0.317],[0.039,0.317],[0.039,0.342],[0.043,0.342],[0.043,0.39],[0.046,0.39],[0.046,0.439],[0.066,0.439],[0.066,0.463],[0.073,0.463],[0.073,0.512],[0.097,0.512],[0.097,0.585],[0.143,0.585],[0.143,0.61],[0.166,0.61],[0.166,0.634],[0.228,0.634],[0.228,0.683],[0.255,0.683],[0.255,0.707],[0.286,0.707],[0.286,0.732],[0.293,0.732],[0.293,0.756],[0.374,0.756],[0.374,0.78],[0.398,0.78],[0.398,0.805],[0.475,0.805],[0.475,0.829],[0.54,0.829],[0.54,0.854],[0.583,0.854],[0.583,0.878],[0.738,0.878],[0.738,0.902],[0.745,0.902],[0.745,0.927],[0.791,0.927],[0.791,0.951],[0.873,0.951],[0.873,0.976],[0.915,0.976],[0.915,1.0],[1.0,1.0]]},{"name":"Random Forest","auc":0.785,"cv":0.808,"selected":false,"roc":[[0.0,0.0],[0.0,0.024],[0.004,0.024],[0.004,0.098],[0.008,0.098],[0.008,0.122],[0.012,0.122],[0.012,0.171],[0.019,0.171],[0.019,0.268],[0.027,0.268],[0.027,0.293],[0.05,0.293],[0.05,0.317],[0.058,0.317],[0.058,0.366],[0.066,0.366],[0.066,0.39],[0.073,0.39],[0.073,0.463],[0.077,0.463],[0.077,0.512],[0.081,0.512],[0.081,0.537],[0.089,0.537],[0.089,0.561],[0.108,0.561],[0.108,0.585],[0.147,0.585],[0.147,0.61],[0.208,0.61],[0.208,0.634],[0.239,0.634],[0.239,0.658],[0.251,0.658],[0.251,0.683],[0.266,0.683],[0.266,0.707],[0.282,0.707],[0.282,0.756],[0.332,0.756],[0.332,0.78],[0.355,0.78],[0.355,0.805],[0.405,0.805],[0.405,0.829],[0.544,0.829],[0.544,0.854],[0.579,0.854],[0.579,0.878],[0.618,0.878],[0.618,0.902],[0.703,0.902],[0.703,0.927],[0.815,0.927],[0.815,0.951],[0.834,0.951],[0.834,0.976],[0.923,0.976],[0.923,1.0],[1.0,1.0]]},{"name":"Gradient Boosting","auc":0.804,"cv":0.781,"selected":false,"roc":[[0.0,0.0],[0.0,0.024],[0.0,0.073],[0.004,0.073],[0.004,0.098],[0.008,0.098],[0.008,0.171],[0.012,0.171],[0.012,0.195],[0.015,0.195],[0.015,0.22],[0.023,0.22],[0.023,0.244],[0.031,0.244],[0.031,0.268],[0.035,0.268],[0.035,0.317],[0.058,0.317],[0.058,0.342],[0.073,0.342],[0.073,0.39],[0.081,0.39],[0.081,0.415],[0.097,0.415],[0.097,0.488],[0.1,0.488],[0.1,0.512],[0.124,0.512],[0.124,0.537],[0.135,0.537],[0.135,0.561],[0.143,0.561],[0.143,0.585],[0.151,0.585],[0.151,0.61],[0.154,0.61],[0.154,0.658],[0.224,0.658],[0.224,0.683],[0.313,0.683],[0.313,0.732],[0.378,0.732],[0.378,0.756],[0.398,0.756],[0.398,0.78],[0.405,0.78],[0.405,0.805],[0.409,0.805],[0.409,0.829],[0.425,0.829],[0.425,0.854],[0.432,0.854],[0.432,0.878],[0.506,0.878],[0.506,0.902],[0.571,0.902],[0.571,0.927],[0.61,0.927],[0.61,0.951],[0.652,0.951],[0.652,0.976],[0.691,0.976],[0.691,1.0],[1.0,1.0]]}],"gains":[0.0,7.3,14.6,17.1,17.1,24.4,29.3,31.7,34.1,39.0,43.9,43.9,46.3,48.8,51.2,51.2,56.1,58.5,58.5,58.5,58.5,61.0,61.0,63.4,63.4,63.4,63.4,63.4,63.4,68.3,68.3,68.3,70.7,70.7,70.7,73.2,75.6,75.6,75.6,75.6,75.6,75.6,75.6,78.0,78.0,78.0,80.5,80.5,80.5,80.5,80.5,80.5,80.5,82.9,82.9,82.9,82.9,82.9,82.9,85.4,85.4,85.4,85.4,87.8,87.8,87.8,87.8,87.8,87.8,87.8,87.8,87.8,87.8,87.8,87.8,87.8,90.2,92.7,92.7,92.7,92.7,92.7,95.1,95.1,95.1,95.1,95.1,95.1,95.1,97.6,97.6,97.6,97.6,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0]}};
+var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var COLORS = ['#00d4ff', '#f59e0b', '#a78bfa'];
+var rocChart, gainChart, current = 'churn';
+
+function rocDatasets(p) {
+  return EXPLORER[p].models.map(function (m, i) {
+    return {label: m.name + (m.selected ? ' (deployed)' : '') + ': ' + m.auc.toFixed(3),
+      data: m.roc.map(function (q) { return {x: q[0], y: q[1]}; }), borderColor: COLORS[i], backgroundColor: COLORS[i],
+      borderWidth: m.selected ? 2.5 : 1.8, pointRadius: 0, pointHoverRadius: 4, stepped: false, tension: 0};
+  }).concat([{label: 'Chance', data: [{x: 0, y: 0}, {x: 1, y: 1}], borderColor: 'rgba(146,152,180,0.45)', borderDash: [5, 5], borderWidth: 1.2, pointRadius: 0}]);
+}
+function gainDatasets(p) {
+  var g = EXPLORER[p].gains;
+  return [
+    {label: 'Deployed model', data: g.map(function (v, i) { return {x: i, y: v}; }), borderColor: '#00d4ff', backgroundColor: 'rgba(0,212,255,0.08)', fill: true, borderWidth: 2.2, pointRadius: 0, tension: 0},
+    {label: 'Random order', data: [{x: 0, y: 0}, {x: 100, y: 100}], borderColor: 'rgba(146,152,180,0.45)', borderDash: [5, 5], borderWidth: 1.2, pointRadius: 0},
+    {label: 'Your choice', data: [], borderColor: '#f59e0b', backgroundColor: '#f59e0b', pointRadius: 6, pointHoverRadius: 7, showLine: false}
+  ];
+}
+function axis(title, max, pct) {
+  return {type: 'linear', min: 0, max: max, title: {display: true, text: title, color: '#9298b4', font: {size: 11}},
+    grid: {color: 'rgba(42,42,58,0.5)'}, ticks: {color: '#9298b4', stepSize: max / 5, callback: function (v) { return pct ? v + '%' : v.toFixed(1); }}};
+}
+function setShare(v) {
+  var e = EXPLORER[current], g = e.gains[v];
+  document.getElementById('shareOut').textContent = v + '%';
+  gainChart.data.datasets[2].data = [{x: v, y: g}];
+  gainChart.update(reduceMotion ? 'none' : undefined);
+  var k = Math.round(e.n * v / 100), found = Math.round(e.pos * g / 100);
+  document.getElementById('gainText').innerHTML = e.verb + ' the <b>' + v + '%</b> of test ' + e.unit + ' with the highest predicted risk (' + k + ' of ' + e.n +
+    ') reaches <b>' + g.toFixed(1) + '%</b> of the ' + e.what + ' (' + found + ' of ' + e.pos + '). Picking at random would reach about ' + v + '%.';
+}
+function showProject(p) {
+  current = p;
+  [].forEach.call(document.querySelectorAll('.explorer-tabs button'), function (b) { b.setAttribute('aria-selected', b.dataset.p === p ? 'true' : 'false'); });
+  var e = EXPLORER[p];
+  document.getElementById('rocSub').textContent = e.label + ': ' + e.n + ' held-out test ' + e.unit + '. The legend shows each model\'s test ROC-AUC; click a model to hide it, hover a line for values.';
+  rocChart.data.datasets = rocDatasets(p); rocChart.update();
+  gainChart.data.datasets = gainDatasets(p); gainChart.update();
+  setShare(+document.getElementById('share').value);
+}
+function drawCharts() {
+  if (typeof Chart === 'undefined') return;
+  Chart.defaults.font.family = "'Sora', sans-serif";
+  Chart.defaults.color = '#9298b4';
+  var tip = {backgroundColor: 'rgba(14,16,24,0.95)', borderColor: '#1e2235', borderWidth: 1, titleColor: '#e6e8f0', bodyColor: '#9298b4', padding: 10};
+  rocChart = new Chart(document.getElementById('rocChart'), {type: 'line', data: {datasets: rocDatasets('churn')},
+    options: {responsive: true, maintainAspectRatio: false, animation: reduceMotion ? false : {duration: 900},
+      interaction: {mode: 'nearest', intersect: false},
+      plugins: {legend: {position: 'bottom', labels: {color: '#9298b4', boxWidth: 14, boxHeight: 3, font: {size: 11}, filter: function (l) { return l.text !== 'Chance'; }}},
+        tooltip: Object.assign({}, tip, {filter: function (c) { return c.dataset.label !== 'Chance'; }, callbacks: {title: function () { return ''; },
+          label: function (c) { return c.dataset.label.split(':')[0] + ': false positive rate ' + c.parsed.x.toFixed(2) + ', true positive rate ' + c.parsed.y.toFixed(2); }}})},
+      scales: {x: axis('False positive rate', 1, false), y: axis('True positive rate', 1, false)}}});
+  gainChart = new Chart(document.getElementById('gainChart'), {type: 'line', data: {datasets: gainDatasets('churn')},
+    options: {responsive: true, maintainAspectRatio: false, animation: reduceMotion ? false : {duration: 600},
+      interaction: {mode: 'index', intersect: false},
+      plugins: {legend: {display: false}, tooltip: Object.assign({}, tip, {filter: function (c) { return c.datasetIndex === 0; }, callbacks: {title: function () { return ''; },
+        label: function (c) { return 'Top ' + c.parsed.x + '% by risk: ' + c.parsed.y.toFixed(1) + '% found'; }}})},
+      onClick: function (ev, els, chart) { var v = Math.round(chart.scales.x.getValueForPixel(ev.x)); if (v >= 1 && v <= 100) { document.getElementById('share').value = v; setShare(v); } },
+      scales: {x: axis('Share of test cases, riskiest first', 100, true), y: axis('Share found', 100, true)}}});
+  [].forEach.call(document.querySelectorAll('.explorer-tabs button'), function (b) { b.addEventListener('click', function () { showProject(b.dataset.p); }); });
+  document.getElementById('share').addEventListener('input', function (ev) { setShare(+ev.target.value); });
+  showProject('churn');
 }
 // Wait for the web fonts so Chart.js measures axis labels with the right font
-if(document.fonts&&document.fonts.ready){document.fonts.ready.then(drawCharts);}else{window.addEventListener('load',drawCharts);}
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(drawCharts); } else { window.addEventListener('load', drawCharts); }
+
+// Reading progress bar
+(function () {
+  var bar = document.getElementById('progress');
+  function update() { var h = document.documentElement; var max = h.scrollHeight - h.clientHeight; bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')'; }
+  window.addEventListener('scroll', update, {passive: true}); update();
+})();
+
+// Typed line under the name
+(function () {
+  var el = document.getElementById('typed');
+  var lines = ['Business and data analyst', 'MSc Management (Business Analytics), Distinction', 'Applying for PhD study, October 2027 entry', 'From prediction to action'];
+  if (reduceMotion) { el.textContent = lines[0]; return; }
+  var li = 0, ci = 0, del = false;
+  (function tick() {
+    var t = lines[li];
+    ci += del ? -1 : 1; el.textContent = t.slice(0, ci);
+    var wait = del ? 28 : 55;
+    if (!del && ci === t.length) { del = true; wait = 1800; }
+    else if (del && ci === 0) { del = false; li = (li + 1) % lines.length; wait = 350; }
+    setTimeout(tick, wait);
+  })();
+})();
+
+// Reveal sections and count up the key numbers when they scroll into view
+(function () {
+  var items = [].slice.call(document.querySelectorAll('.reveal'));
+  var nums = [].slice.call(document.querySelectorAll('[data-count]'));
+  function count(el) {
+    var txt = el.textContent, m = txt.match(/^([\d,.]+)(.*)$/); if (!m || reduceMotion) return;
+    var raw = m[1], suffix = m[2], dec = (raw.split('.')[1] || '').length, comma = raw.indexOf(',') > -1, target = parseFloat(raw.replace(/,/g, ''));
+    var t0 = null;
+    function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 1200), v = target * (1 - Math.pow(1 - k, 3));
+      var s = v.toFixed(dec); if (comma) s = Number(s).toLocaleString('en-GB', {minimumFractionDigits: dec, maximumFractionDigits: dec});
+      el.textContent = (k < 1 ? s : raw) + suffix; if (k < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  if (!('IntersectionObserver' in window)) { items.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin: '0px 0px -8% 0px'});
+  items.forEach(function (e) { io.observe(e); });
+  var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { count(e.target); io2.unobserve(e.target); } }); }, {threshold: 0.6});
+  nums.forEach(function (e) { io2.observe(e); });
+})();
+
+// Project screenshots play their demo recording on hover
+(function () {
+  [].forEach.call(document.querySelectorAll('img[data-gif]'), function (img) {
+    var still = img.getAttribute('src'), anim = img.dataset.gif, card = img.closest('.project-card');
+    if (!card || reduceMotion) return;
+    card.addEventListener('mouseenter', function () { img.src = anim; });
+    card.addEventListener('mouseleave', function () { img.src = still; });
+  });
+})();
 </script>
 </body>
 </html>
